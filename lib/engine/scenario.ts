@@ -30,7 +30,25 @@ export type Cafe = (typeof CAFES)[number];
 
 /** Find the café behind an order's customer name (works for orders loaded from the database too). */
 export const cafeFor = (customer: string): Cafe | undefined => CAFES.find((c) => c.name === customer);
-const PEOPLE = ["Mrs. Hazel", "Little Pip", "Mr. Otter", "Nana Fern", "Juniper", "Biscuit", "Captain Toast", "Miso", "Dr. Waffles", "Pebble", "Lulu", "Clementine"];
+/** Walk-in customers. `sprite` is in public/sprites/customers/ (front view; "-back" is the back view). */
+export const PEOPLE = [
+  { name: "Mrs. Hazel", sprite: "customers/mrs-hazel" },
+  { name: "Little Pip", sprite: "customers/little-pip" },
+  { name: "Mr. Otter", sprite: "customers/mr-otter" },
+  { name: "Nana Fern", sprite: "customers/nana-fern" },
+  { name: "Juniper", sprite: "customers/juniper" },
+  { name: "Biscuit", sprite: "customers/biscuit" },
+  { name: "Captain Toast", sprite: "customers/captain-toast" },
+  { name: "Miso", sprite: "customers/miso" },
+  { name: "Dr. Waffles", sprite: "customers/dr-waffles" },
+  { name: "Pebble", sprite: "customers/pebble" },
+  { name: "Lulu", sprite: "customers/lulu" },
+  { name: "Clementine", sprite: "customers/clementine" },
+] as const;
+export type Person = (typeof PEOPLE)[number];
+
+/** Find the walk-in customer behind an order's name. */
+export const personFor = (customer: string): Person | undefined => PEOPLE.find((p) => p.name === customer);
 
 const QTY: Record<ProductId, [number, number, number]> = {
   // [min, max, step]
@@ -63,7 +81,7 @@ export function makeScenario(seed = 7): Scenario {
     const p = pick(products);
     const releaseAt = 20 + Math.round(rnd() * 360);
     const lead = criticalPath(rec(p)) + 20 + rnd() * 100;
-    orders.push({ id: id(), customer: pick(PEOPLE), product: p, qty: qty(p), releaseAt, deadline: roundUp(releaseAt + lead), vip: rnd() < 0.12 });
+    orders.push({ id: id(), customer: pick([...PEOPLE]).name, product: p, qty: qty(p), releaseAt, deadline: roundUp(releaseAt + lead), vip: rnd() < 0.12 });
   }
   orders.sort((a, b) => a.releaseAt - b.releaseAt || a.deadline - b.deadline);
 

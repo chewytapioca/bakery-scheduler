@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { clock, recipeOf, type Interval, type SimState } from "@/lib/engine";
+import { cafeFor, personFor, clock, recipeOf, type Interval, type SimState } from "@/lib/engine";
 import { sprite } from "@/lib/sprites";
 
 type FC = { eta: Record<string, { at: number | null; status: string }>; intervals: Interval[] };
@@ -94,7 +94,7 @@ export function Schedule({ s, fc }: { s: SimState; fc: FC }) {
                 return (
                   <tr key={o.id} className={status.replace(/ /g, "-")}>
                     <td>{o.id}</td>
-                    <td>{o.customer}{o.vip && <em className="vip">VIP</em>}</td>
+                    <td className="cust">{cafeFor(o.customer) ? <img src={sprite(cafeFor(o.customer)!.logo)} alt="" /> : personFor(o.customer) ? <img className="face" src={sprite(personFor(o.customer)!.sprite)} alt="" /> : null}{o.customer}{o.vip && <em className="vip">VIP</em>}</td>
                     <td className="item"><img src={sprite(rec.sprite)} alt="" />{rec.name}</td>
                     <td>{o.qty}</td>
                     <td>{clock(o.releaseAt)}</td>

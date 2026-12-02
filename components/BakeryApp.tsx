@@ -11,7 +11,8 @@ import { Metrics } from "./Metrics";
 import { Kpis } from "./Kpis";
 import { OrderToasts } from "./OrderToasts";
 import { ACHIEVEMENTS } from "@/lib/achievements";
-import { Tappable } from "./Tappable";
+import { Tappable, faces } from "./Tappable";
+import { ShopFloor } from "./ShopFloor";
 
 const SPEEDS = [1, 5, 15, 40]; // simulated minutes per real second
 type Tab = "floor" | "schedule" | "metrics";
@@ -119,7 +120,7 @@ export default function BakeryApp({ api = false }: { api?: boolean }) {
   return (
     <div className="app">
       <header className="sign">
-        <Tappable className="sign-char" src={sprite("bunny")} name="Momo" lines={() => ["Welcome to Bunbun Bakery!", "Fresh bread soon!", "Hehe, that tickles!"]} />
+        <Tappable className="sign-char" src={sprite("bunny")} faces={faces("momo")} name="Momo" lines={() => ["Welcome to Bunbun Bakery!", "Fresh bread soon!", "Hehe, that tickles!"]} />
         <div className="sign-center">
           <div className="sign-goods" aria-hidden="true">
             {["croissant", "cupcake", "melon", "cake", "donut", "baguette"].map((n) => <img key={n} src={sprite(n)} alt="" />)}
@@ -127,7 +128,7 @@ export default function BakeryApp({ api = false }: { api?: boolean }) {
           <h1>Bunbun Bakery</h1>
           <p>Production schedule</p>
         </div>
-        <Tappable className="sign-char" imgClass="flip" src={sprite("bear")} name="Kuma" lines={() => ["The ovens are warm!", "Want a croissant?", "Kuma at your service."]} />
+        <Tappable className="sign-char" imgClass="flip" src={sprite("bear")} faces={faces("kuma")} name="Kuma" lines={() => ["The ovens are warm!", "Want a croissant?", "Kuma at your service."]} />
       </header>
 
       <div className="toolbar">
@@ -165,6 +166,7 @@ export default function BakeryApp({ api = false }: { api?: boolean }) {
       <section className="hero">
         <div className="scene">
           <img src={sprite("scene")} alt="The bakery floor" />
+          <ShopFloor s={s} />
         </div>
         <Kpis summary={summary} s={s} memo={POLICIES.find((p) => p.id === policy)!.blurb} unlocked={unlocked} />
       </section>

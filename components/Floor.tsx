@@ -3,7 +3,7 @@ import {
   clock, coolRackUse, doughRackUse, lotSlack, proofSlack, recipeOf, type IngredientId, type Lot, type SimState,
 } from "@/lib/engine";
 import { sprite } from "@/lib/sprites";
-import { Tappable } from "./Tappable";
+import { Tappable, faces } from "./Tappable";
 
 /** FLIP animation: lot cards glide from one pipeline column to the next. */
 function useFlip(ref: React.RefObject<HTMLDivElement | null>) {
@@ -194,7 +194,7 @@ export function Floor({ s, disrupt, cues = {} }: {
               const verb = l ? { mix: "Mixing", shape: "Shaping", finish: recipeOf(s, l.product).finishSkill === "decorate" ? "Decorating" : "Packing" }[l.stage as "mix"] : "";
               return (
                 <div key={w.id} className={`baker ${st}`}>
-                  <Tappable src={sprite(w.sprite)} name={w.name} cue={cues[w.id] ?? 0} imgClass={st === "busy" ? "bob" : ""} lines={() => bakerLines(w.id, st, l ? `${verb.toLowerCase()} ${recipeOf(s, l.product).name.toLowerCase()}` : "")} />
+                  <Tappable src={sprite(w.sprite)} faces={faces(w.id)} name={w.name} cue={cues[w.id] ?? 0} imgClass={st === "busy" ? "bob" : ""} lines={() => bakerLines(w.id, st, l ? `${verb.toLowerCase()} ${recipeOf(s, l.product).name.toLowerCase()}` : "")} />
                   <div className="baker-body">
                     <div className="baker-name">{w.name} <small>{w.role}{w.speed !== 1 ? `, ${w.speed}× speed` : ""}</small></div>
                     <div className="baker-task">

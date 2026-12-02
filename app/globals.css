@@ -81,7 +81,48 @@ h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 400; }
 
 /* ---------- hero: scene + bread-slice card ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center; margin-bottom: 22px; }
-.scene img { width: 100%; height: auto; display: block; }
+.scene { position: relative; }
+.scene > img { width: 100%; height: auto; display: block; }
+
+/* ---------- customers walking around the shop ---------- */
+.shop { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cust {
+  position: absolute; height: 25%; transform: translate(-50%, -100%); transform-origin: 50% 100%;
+  transition: left 1.8s linear, top 1.8s ease-in-out, transform 1.8s ease-in-out;
+}
+.cust.far { transform: translate(-50%, -100%) scale(.72); }
+.cust-body { position: relative; display: block; height: 100%; transform-origin: 50% 100%; }
+.cust-body > img:first-child { height: 100%; width: auto; display: block; filter: drop-shadow(0 3px 0 rgba(120, 72, 40, .18)); }
+.cust.enter .cust-body, .cust.leave .cust-body, .cust.shuffling .cust-body { animation: walk .36s ease-in-out infinite; }
+.cust.wait .cust-body { animation: idle 2.6s ease-in-out infinite; }
+.cust.happy .cust-body { animation: cheer .55s cubic-bezier(.3, .7, .4, 1) 3; }
+.cust.angry .cust-body { animation: stomp .3s ease-in-out 4; }
+.cust.leave { animation: fade-out 1.9s ease-in forwards; }
+@keyframes walk { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7%) rotate(3deg); } }
+@keyframes idle { 0%, 100% { transform: rotate(0) scaleY(1); } 50% { transform: rotate(1.5deg) scaleY(.98); } }
+@keyframes cheer { 0%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: scale(1.08, .9); } 50% { transform: translateY(-22%) scale(.96, 1.05); } }
+@keyframes stomp { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5%) rotate(-4deg); } 75% { transform: translateX(5%) rotate(4deg); } }
+@keyframes fade-out { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.cust-bag { position: absolute; right: -28%; bottom: 8%; height: 38%; width: auto; }
+.cust-bubble {
+  position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px);
+  display: flex; align-items: center; gap: 2px; background: #fff; border: 1.5px solid var(--rule-strong);
+  border-radius: 10px; padding: 2px 5px; white-space: nowrap; animation: pop-in .4s cubic-bezier(.2, 1.4, .4, 1);
+}
+.cust-bubble::after { content: ""; position: absolute; left: 50%; top: 100%; width: 6px; height: 6px; background: #fff;
+  border-right: 1.5px solid var(--rule-strong); border-bottom: 1.5px solid var(--rule-strong); transform: translate(-50%, -3px) rotate(45deg); }
+.cust-bubble img { height: 18px; width: auto; }
+.cust-bubble.late { border-color: var(--berry); animation: pop-in .4s cubic-bezier(.2, 1.4, .4, 1), fidget 1s ease-in-out infinite; }
+.cust-bubble.late::after { border-color: var(--berry); }
+.cust-bubble b { color: var(--berry); font-size: 12px; line-height: 1; }
+@keyframes pop-in { from { transform: translate(-50%, 6px) scale(.5); opacity: 0; } to { transform: translate(-50%, -4px); opacity: 1; } }
+@keyframes fidget { 0%, 100% { transform: translate(-50%, -4px) rotate(0); } 25% { transform: translate(-50%, -4px) rotate(-6deg); } 75% { transform: translate(-50%, -4px) rotate(6deg); } }
+.cust-pop { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-weight: 700; white-space: nowrap; animation: float-up 1.7s ease-out forwards; }
+.cust-pop.heart { color: #e0637a; font-size: 20px; }
+.cust-pop.grr { color: var(--berry); font-size: 12px; background: #fff; border: 1.5px solid var(--berry); border-radius: 8px; padding: 1px 6px; }
+@keyframes float-up { from { opacity: 0; transform: translate(-50%, 6px) scale(.6); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } to { opacity: 0; transform: translate(-50%, -26px) scale(1); } }
+.shop-outside { position: absolute; left: 5%; bottom: 3%; font-size: 11px; font-weight: 700; background: rgba(255, 250, 240, .92); border: 1.5px solid var(--rule-strong); border-radius: 99px; padding: 2px 8px; }
+.orders td.cust img.face { width: 20px; height: 24px; object-fit: contain; border-radius: 0; }
 
 .loaf {
   position: relative; padding: 46px 26px 18px;
